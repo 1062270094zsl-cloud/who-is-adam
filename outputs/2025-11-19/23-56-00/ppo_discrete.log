@@ -1,0 +1,1 @@
+[2025-11-19 23:56:00,989][jax._src.xla_bridge][INFO] - Unable to initialize backend 'tpu': UNIMPLEMENTED: LoadPjrtPlugin is not implemented on windows yet.

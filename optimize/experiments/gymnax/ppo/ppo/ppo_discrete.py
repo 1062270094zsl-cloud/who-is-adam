@@ -551,7 +551,7 @@ def main(config):
         # wandb
         job_type = f"{config['job_type']}_{config['env_name']}"
         group = (
-            f"ppo_beta1_{config['beta_1']}_{config['env_name']}"
+            f"ppo_beta1_{config['beta_1']}_ppo_beta2_{config['beta_2']}_{config['env_name']}"
             + datetime.datetime.now().strftime("_%Y-%m-%d_%H-%M-%S")
         )
         global LOGGER
