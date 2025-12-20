@@ -2,7 +2,7 @@ total_timesteps: 1.5e6
 num_envs: 16
 num_steps: 1000
 "lr": 4e-3
-"optimizer": "sgd" # adam, rmsprop, sgd
+"optimizer": "ano" # adam, rmsprop, sgd,ano
 "anneal_lr": True
 "update_epochs": 64
 "num_minibatches": 4

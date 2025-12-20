@@ -111,6 +111,27 @@ def make_train(config):
                     optax.clip_by_global_norm(config["max_grad_norm"]),
                     optax.sgd(learning_rate=lr_schedule),
                 )
+            elif config["optimizer"] == "yogi":
+                tx = optax.chain(
+                    optax.clip_by_global_norm(config["max_grad_norm"]),
+                    optax.yogi(
+                        learning_rate=lr_schedule,
+                        eps=1e-8,          # Yogi 一般用比 Adam 大的 eps，更稳定
+                        b1=config["beta_1"],
+                        b2=config["beta_2"],
+                    ),
+                )
+            elif config["optimizer"] == "ano":
+                tx = optax.chain(
+                    optax.clip_by_global_norm(config["max_grad_norm"]),
+                    optax.ano(
+                        learning_rate=lr_schedule,
+                        eps=1e-5,
+                        b1=config["beta_1"],
+                        b2=config["beta_2"],
+                    ),
+                    #optax.add_decayed_weights(weight_decay=1e-6),
+                )
             train_state = TrainState.create(
                 apply_fn=network.apply,
                 params=network_params,
