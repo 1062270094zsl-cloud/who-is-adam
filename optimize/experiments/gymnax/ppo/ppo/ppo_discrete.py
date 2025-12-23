@@ -126,11 +126,10 @@ def make_train(config):
                     optax.clip_by_global_norm(config["max_grad_norm"]),
                     optax.ano(
                         learning_rate=lr_schedule,
-                        eps=1e-5,
+                        eps=config["eps"],
                         b1=config["beta_1"],
                         b2=config["beta_2"],
                     ),
-                    #optax.add_decayed_weights(weight_decay=1e-6),
                 )
             train_state = TrainState.create(
                 apply_fn=network.apply,
@@ -572,7 +571,7 @@ def main(config):
         # wandb
         job_type = f"{config['job_type']}_{config['env_name']}"
         group = (
-            f"ppo_beta1_{config['beta_1']}_ppo_beta2_{config['beta_2']}_{config['env_name']}"
+            f"ppo_beta1_{config['beta_1']}_ppo_beta2_{config['beta_2']}_{config['env_name']}_{config['optimizer']}_0.1 norm"
             + datetime.datetime.now().strftime("_%Y-%m-%d_%H-%M-%S")
         )
         global LOGGER
