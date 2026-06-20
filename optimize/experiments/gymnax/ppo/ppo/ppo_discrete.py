@@ -151,6 +151,17 @@ def make_train(config):
                         b2=config["beta_2"],
                     ),
                 )
+            elif config["optimizer"] =="myadam":
+                tx=optax.chain(
+                    optax.clip_by_global_norm(config["max_grad_norm"]),
+                    optax.myadam(
+                        learning_rate=lr_schedule,
+                        eps=config["eps"],
+                        b1_1=config["beta_1"],
+                        b1_2=0.4,
+                        b2=config["beta_2"],
+                    ),
+                )
             train_state = TrainState.create(
                 apply_fn=network.apply,
                 params=network_params,

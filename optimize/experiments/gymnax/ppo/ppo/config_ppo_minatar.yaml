@@ -1,8 +1,8 @@
-total_timesteps: 1e7
+total_timesteps: 3e7
 num_envs: 64
 num_steps: 1000
 "lr": 4e-3
-"optimizer": "myano" # adam, rmsprop, sgd,ano，yogi,myano
+"optimizer": "ano" # adam, rmsprop, sgd,ano，yogi,myano
 "anneal_lr": True
 "update_epochs": 4
 "num_minibatches": 8
@@ -20,7 +20,7 @@ num_steps: 1000
 "eps": 1e-8
 
 # env
-env_name: "Asterix-MinAtar" # MountainCar-v0,Acrobot-v1，CartPole-v1，Pendulum-v1，Asterix-MinAtar,Breakout-MinAtar,SpaceInvaders-MinAtar
+env_name: "Breakout-MinAtar" # MountainCar-v0,Acrobot-v1，CartPole-v1，Pendulum-v1，Asterix-MinAtar,Breakout-MinAtar,SpaceInvaders-MinAtar
 seed: 0
 num_seeds: 5
 

@@ -162,3 +162,62 @@ class ActorCriticContinuous(nn.Module):
         )(critic)
 
         return actor_mean, log_std, jnp.squeeze(critic, axis=-1)
+    
+
+class ActorCriticDiscreteJumanji(nn.Module):
+    action_dim: int
+    fc_dim_size: int = 128
+    activation: str = "relu"
+
+    @nn.compact
+    def __call__(self, x, action_mask=None):
+        if self.activation == "relu":
+            activation = nn.relu
+        else:
+            activation = nn.tanh
+
+        # actor
+        actor = nn.Dense(
+            self.fc_dim_size,
+            kernel_init=orthogonal(np.sqrt(2)),
+            bias_init=constant(0.0),
+        )(x)
+        actor = activation(actor)
+        actor = nn.Dense(
+            self.fc_dim_size,
+            kernel_init=orthogonal(np.sqrt(2)),
+            bias_init=constant(0.0),
+        )(actor)
+        actor = activation(actor)
+        logits = nn.Dense(
+            self.action_dim,
+            kernel_init=orthogonal(0.01),
+            bias_init=constant(0.0),
+        )(actor)
+
+        # apply action mask if provided
+        if action_mask is not None:
+            logits = jnp.where(action_mask, logits, -1e9)
+
+        pi = Categorical(logits=logits)
+
+        # critic
+        critic = nn.Dense(
+            self.fc_dim_size,
+            kernel_init=orthogonal(np.sqrt(2)),
+            bias_init=constant(0.0),
+        )(x)
+        critic = activation(critic)
+        critic = nn.Dense(
+            self.fc_dim_size,
+            kernel_init=orthogonal(np.sqrt(2)),
+            bias_init=constant(0.0),
+        )(critic)
+        critic = activation(critic)
+        critic = nn.Dense(
+            1,
+            kernel_init=orthogonal(1.0),
+            bias_init=constant(0.0),
+        )(critic)
+
+        return pi, jnp.squeeze(critic, axis=-1)
